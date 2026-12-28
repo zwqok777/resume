@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-28",
+    "lastUpdated": "2026-12-29",
     "timezone": "Asia/Shanghai",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "portfolioUrl": "https://zwqok777.github.io/wye/",
     "githubUrl": "https://github.com/zwqok777",
     "siteUrl": "https://zwqok777.github.io/resume/"
@@ -138,12 +138,12 @@
       "category": "3D 与交互产品",
       "period": "2026.12",
       "status": "已上线公网 · 持续增量收录",
-      "summary": "4.35 公里海岸环路 3D 交互作品集与双端状态同步的《易灸》交互原型，配套受控分片发布流水线。",
+      "summary": "4.35 公里海岸环路 3D 交互作品集与双端状态同步的《易灸》交互原型，集成 9 站车库路牌导览与受控分片发布流水线。",
       "stackLine": "Three.js r170 · WebGL 2 · Playwright 回归测试 · GitHub Actions",
-      "metricsLine": "首屏可交互 14.7s 降至 0.43s · SHA-256 私有分片发布",
+      "metricsLine": "9 站路牌导览 · 首屏可交互 14.7s 降至 0.43s · SHA-256 私有分片发布",
       "problem": "既要在浏览器中流畅承载完整 3D 驾驶、双端原型与多部影片，又要解决国内访问冷启动慢以及源码与原始素材防误泄问题。",
-      "architecture": "首屏采用轻量公路先接管驾驶交互，后台低优先级异步加载 Three.js 引擎并在就绪后无缝保留车速与位置；双端原型共享状态与模拟预约流程；发布端构建脱敏静态包并经私有 Release 哈希分片交由 GitHub Actions 部署。",
-      "verification": "同机公网冷启动测试将点击到可加速耗时从 14.766s 降至 0.434s；自动化回归脚本覆盖桌面键鼠、模拟触屏双指操作、视频范围请求与敏感路径 404 检查。",
+      "architecture": "首屏采用轻量公路先接管驾驶交互，后台低优先级异步加载 Three.js 引擎并在就绪后无缝保留车速与位置；沿途九块路牌与九个车库入口联通审核演示、双端原型、《只差一件》首关试玩与在线简历；发布端通过独立浏览器脚本生成脱敏素材，构建静态包并经私有 Release 哈希分片交由 GitHub Actions 部署。",
+      "verification": "同机公网冷启动测试将点击到可加速耗时从 14.766s 降至 0.434s；自动化回归脚本覆盖桌面键鼠、模拟触屏双指操作、第 8 站首关试玩与第 9 站简历联动、视频范围请求及敏感路径 404 检查。",
       "demoUrl": "https://zwqok777.github.io/wye/#home",
       "demoLabel": "打开线上作品集",
       "images": [
