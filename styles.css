@@ -111,9 +111,22 @@ h1, h2, h3, p, ul, dl, dt, dd, figure {
   letter-spacing: -0.02em;
   color: var(--ink-primary);
   white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-3px);
+  pointer-events: none;
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.site-header.show-brand .brand-mark {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .header-nav {
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 24px;

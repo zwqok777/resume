@@ -257,8 +257,15 @@
 
   function bindGlobalEvents() {
     const header = document.getElementById("site-header");
+    const brandMark = header ? header.querySelector(".brand-mark") : null;
     const onScroll = () => {
       header.classList.toggle("is-scrolled", window.scrollY > 8);
+      const showBrand = window.scrollY > 110;
+      header.classList.toggle("show-brand", showBrand);
+      if (brandMark) {
+        brandMark.tabIndex = showBrand ? 0 : -1;
+        brandMark.setAttribute("aria-hidden", String(!showBrand));
+      }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
