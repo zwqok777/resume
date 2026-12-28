@@ -148,6 +148,27 @@ h1, h2, h3, p, ul, dl, dt, dd, figure {
   border-bottom: 2px solid var(--rule-strong);
 }
 
+.masthead-id {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.profile-avatar {
+  width: 96px;
+  height: 128px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background-color: var(--bg-tint);
+}
+
+.masthead-titles {
+  min-width: 0;
+}
+
 .masthead-main h1 {
   font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 700;
@@ -161,6 +182,10 @@ h1, h2, h3, p, ul, dl, dt, dd, figure {
   font-size: var(--text-body);
   font-weight: 600;
   color: var(--accent);
+}
+
+.masthead-titles .role-line {
+  margin-top: 8px;
 }
 
 .headline {
@@ -677,6 +702,15 @@ h1, h2, h3, p, ul, dl, dt, dd, figure {
     padding-bottom: 32px;
   }
 
+  .masthead-id {
+    gap: 16px;
+  }
+
+  .profile-avatar {
+    width: 76px;
+    height: 101px;
+  }
+
   .section {
     padding-top: 40px;
   }
@@ -771,6 +805,17 @@ h1, h2, h3, p, ul, dl, dt, dd, figure {
   .masthead-main h1 {
     font-size: 20pt;
     line-height: 1.05;
+  }
+
+  .masthead-id {
+    gap: 14px;
+  }
+
+  .profile-avatar {
+    width: 22mm;
+    height: 29.3mm;
+    border-radius: 2px;
+    border: 0.5pt solid #d2d2cc;
   }
 
   .role-line {

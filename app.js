@@ -27,6 +27,18 @@
     document.getElementById("profile-headline").textContent = profile.headline;
     document.getElementById("profile-summary").textContent = profile.summary;
 
+    const avatarEl = document.getElementById("profile-avatar");
+    if (avatarEl) {
+      const av = profile.avatar;
+      if (av && typeof av.src === "string" && av.src.startsWith("assets/") && !av.src.includes("..")) {
+        avatarEl.src = av.src;
+        avatarEl.alt = av.alt || `${profile.name}证件照`;
+        avatarEl.hidden = false;
+      } else {
+        avatarEl.hidden = true;
+      }
+    }
+
     const updatedEl = document.getElementById("updated-meta");
     if (updatedEl && meta && meta.lastUpdated) {
       updatedEl.textContent = `数据更新于 ${meta.lastUpdated}`;

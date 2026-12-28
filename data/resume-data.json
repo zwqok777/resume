@@ -2,7 +2,7 @@
   "meta": {
     "lastUpdated": "2026-12-28",
     "timezone": "Asia/Shanghai",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "portfolioUrl": "https://zwqok777.github.io/wye/",
     "githubUrl": "https://github.com/zwqok777",
     "siteUrl": "https://zwqok777.github.io/resume/"
@@ -10,6 +10,10 @@
   "profile": {
     "name": "周炜琦",
     "latinName": "Weiqi Zhou",
+    "avatar": {
+      "src": "assets/avatar-id.jpg",
+      "alt": "周炜琦证件照"
+    },
     "role": "AI 应用开发 · AI 工作流工程师",
     "headline": "用 AI 把复杂业务规则、多端工具与 3D 交互落成可实测验证的成品",
     "summary": "专注于 AI 工具落地、自动化工作流与独立跨端产品开发。习惯先用文字对齐目标与验收标准，通过本地规则引擎、大模型推理与自动化测试完成从原型到上线的闭环交付。",
