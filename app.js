@@ -1,11 +1,13 @@
 (() => {
   const DATA_URL = "data/resume-data.json";
   const DEFAULT_CATEGORY = "全部";
+  const SVG_NS = "http://www.w3.org/2000/svg";
 
   const state = {
     data: null,
     activeCategory: DEFAULT_CATEGORY,
-    openIds: new Set(["ai-audit-suite"])
+    activeProjectId: null,
+    activeImageIndex: 0
   };
 
   function el(tag, className, text) {
@@ -15,9 +17,151 @@
     return node;
   }
 
+  function svgEl(tag, attrs = {}, text) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      node.setAttribute(k, String(v));
+    }
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
   function isSafeHref(url) {
     if (!url || typeof url !== "string") return false;
     return url.startsWith("https://") || url.startsWith("http://") || url.startsWith("mailto:");
+  }
+
+  function isSafeAsset(src) {
+    return typeof src === "string" && src.startsWith("assets/") && !src.includes("..");
+  }
+
+  function buildAuditFunnelSvg() {
+    const svg = svgEl("svg", {
+      viewBox: "0 0 640 240",
+      class: "funnel-svg",
+      role: "img",
+      "aria-label": "AI 审核与质检双插件四层架构示意图"
+    });
+
+    const defs = svgEl("defs");
+    const grid = svgEl("pattern", {
+      id: "arch-grid",
+      width: "32",
+      height: "32",
+      patternUnits: "userSpaceOnUse"
+    });
+    grid.appendChild(svgEl("path", {
+      d: "M 32 0 L 0 0 0 32",
+      fill: "none",
+      stroke: "rgba(243,240,232,0.04)",
+      "stroke-width": "1"
+    }));
+    defs.appendChild(grid);
+    svg.appendChild(defs);
+
+    svg.appendChild(svgEl("rect", { width: "640", height: "240", fill: "url(#arch-grid)" }));
+
+    const nodes = [
+      { x: 24, y: 58, w: 124, h: 98, top: "输入层", title: "54 条规范", sub: "字段本机脱敏", accent: false },
+      { x: 178, y: 58, w: 132, h: 98, top: "本地快筛", title: "0-API 拦截", sub: "7 天结果缓存", accent: false },
+      { x: 340, y: 58, w: 130, h: 98, top: "推理复核", title: "上下文推理", sub: "人工改审回查", accent: false },
+      { x: 500, y: 58, w: 118, h: 98, top: "双端门禁", title: "3,888 对照", sub: "0 异常交付", accent: true }
+    ];
+
+    for (let i = 0; i < nodes.length - 1; i += 1) {
+      const a = nodes[i];
+      const b = nodes[i + 1];
+      const x1 = a.x + a.w;
+      const x2 = b.x;
+      const midY = a.y + a.h / 2;
+      svg.appendChild(svgEl("line", {
+        x1, y1: midY, x2: x2 - 4, y2: midY,
+        stroke: i === 2 ? "#D2B27E" : "rgba(243,240,232,0.28)",
+        "stroke-width": "1.5"
+      }));
+      svg.appendChild(svgEl("polygon", {
+        points: `${x2 - 6},${midY - 4} ${x2},${midY} ${x2 - 6},${midY + 4}`,
+        fill: i === 2 ? "#D2B27E" : "rgba(243,240,232,0.45)"
+      }));
+    }
+
+    for (const n of nodes) {
+      svg.appendChild(svgEl("rect", {
+        x: n.x, y: n.y, width: n.w, height: n.h, rx: "8",
+        fill: n.accent ? "rgba(210,178,126,0.12)" : "#15181F",
+        stroke: n.accent ? "rgba(210,178,126,0.65)" : "rgba(243,240,232,0.16)",
+        "stroke-width": "1.2"
+      }));
+      svg.appendChild(svgEl("text", {
+        x: n.x + 14, y: n.y + 26,
+        fill: n.accent ? "#D2B27E" : "#8B8880",
+        "font-size": "12",
+        "font-weight": "500"
+      }, n.top));
+      svg.appendChild(svgEl("text", {
+        x: n.x + 14, y: n.y + 56,
+        fill: "#F3F0E8",
+        "font-size": "16",
+        "font-weight": "700"
+      }, n.title));
+      svg.appendChild(svgEl("text", {
+        x: n.x + 14, y: n.y + 80,
+        fill: n.accent ? "#E2C595" : "#ABA79E",
+        "font-size": "12",
+        "font-weight": "500"
+      }, n.sub));
+    }
+
+    // Bottom status bar
+    svg.appendChild(svgEl("line", {
+      x1: "24", y1: "184", x2: "618", y2: "184",
+      stroke: "rgba(243,240,232,0.09)",
+      "stroke-width": "1"
+    }));
+    svg.appendChild(svgEl("text", {
+      x: "24", y: "208",
+      fill: "#ABA79E",
+      "font-size": "12.5"
+    }, "审核端 164 项测试  ·  质检端 177 项测试  ·  个人敏感信息不出本机"));
+    svg.appendChild(svgEl("text", {
+      x: "618", y: "208",
+      "text-anchor": "end",
+      fill: "#D2B27E",
+      "font-size": "12.5",
+      "font-weight": "600"
+    }, "双端架构"));
+
+    return svg;
+  }
+
+  function buildCapabilityIcon(name) {
+    const svg = svgEl("svg", {
+      viewBox: "0 0 24 24",
+      class: "cap-icon",
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-width": "1.6",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "aria-hidden": "true"
+    });
+    if (name === "layers") {
+      svg.appendChild(svgEl("path", { d: "M12 3l9 4.5-9 4.5-9-4.5L12 3z" }));
+      svg.appendChild(svgEl("path", { d: "M3 12l9 4.5 9-4.5" }));
+      svg.appendChild(svgEl("path", { d: "M3 16.5l9 4.5 9-4.5" }));
+    } else if (name === "workflow") {
+      svg.appendChild(svgEl("rect", { x: "3", y: "4", width: "6", height: "6", rx: "1" }));
+      svg.appendChild(svgEl("rect", { x: "15", y: "4", width: "6", height: "6", rx: "1" }));
+      svg.appendChild(svgEl("rect", { x: "9", y: "14", width: "6", height: "6", rx: "1" }));
+      svg.appendChild(svgEl("path", { d: "M9 7h6M12 10v4" }));
+    } else if (name === "cube") {
+      svg.appendChild(svgEl("path", { d: "M12 2l9 5v10l-9 5-9-5V7l9-5z" }));
+      svg.appendChild(svgEl("path", { d: "M3 7l9 5 9-5M12 12v10" }));
+    } else {
+      svg.appendChild(svgEl("path", { d: "M12 3l8 3.5v5.5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6.5L12 3z" }));
+      svg.appendChild(svgEl("path", { d: "M9 12l2 2 4-4" }));
+    }
+    return svg;
   }
 
   function renderProfile(data) {
@@ -30,7 +174,7 @@
     const avatarEl = document.getElementById("profile-avatar");
     if (avatarEl) {
       const av = profile.avatar;
-      if (av && typeof av.src === "string" && av.src.startsWith("assets/") && !av.src.includes("..")) {
+      if (av && isSafeAsset(av.src)) {
         avatarEl.src = av.src;
         avatarEl.alt = av.alt || `${profile.name}证件照`;
         avatarEl.hidden = false;
@@ -128,130 +272,242 @@
     return projects.filter((p) => p.category === state.activeCategory);
   }
 
-  function syncExpandAllButton(visibleProjects) {
-    const btn = document.getElementById("expand-all-btn");
-    if (!btn) return;
-    const allOpen = visibleProjects.length > 0 && visibleProjects.every((p) => state.openIds.has(p.id));
-    btn.textContent = allOpen ? "收起详情" : "全部展开";
-    btn.setAttribute("aria-pressed", String(allOpen));
+  function buildCardMedia(proj) {
+    const media = el("div", "card-media");
+    if (proj.visualMode === "svg-funnel") {
+      media.classList.add("is-schematic");
+      media.appendChild(buildAuditFunnelSvg());
+      return media;
+    }
+
+    const cover = Array.isArray(proj.images) && proj.images[0] ? proj.images[0] : null;
+    if (!cover || !isSafeAsset(cover.src)) {
+      return media;
+    }
+
+    if (proj.visualMode === "portrait-frame") {
+      media.classList.add("is-portrait-stage");
+      const bezel = el("div", "portrait-bezel");
+      const img = document.createElement("img");
+      img.src = cover.src;
+      img.alt = cover.alt || proj.title;
+      bezel.appendChild(img);
+      media.appendChild(bezel);
+      return media;
+    }
+
+    if (proj.id === "blender-mcp-3d") {
+      media.classList.add("is-mecha");
+    }
+    const img = document.createElement("img");
+    img.src = cover.src;
+    img.alt = cover.alt || proj.title;
+    media.appendChild(img);
+    return media;
   }
 
   function renderProjects(projects) {
-    const list = document.getElementById("project-list");
-    list.textContent = "";
+    const grid = document.getElementById("project-grid");
+    grid.textContent = "";
+    const isFiltered = state.activeCategory !== DEFAULT_CATEGORY;
+    grid.classList.toggle("is-filtered", isFiltered);
+
     const visible = getVisibleProjects(projects);
-
     for (const proj of visible) {
-      const isOpen = state.openIds.has(proj.id);
-      const article = el("article", isOpen ? "project-item is-open" : "project-item");
-      article.dataset.projectId = proj.id;
+      const spanClass =
+        !isFiltered && proj.bentoSpan === "wide"
+          ? "bento-card span-wide"
+          : !isFiltered && proj.bentoSpan === "tall"
+            ? "bento-card span-tall"
+            : "bento-card";
 
-      const trigger = el("button", "project-trigger");
-      trigger.type = "button";
-      trigger.setAttribute("aria-expanded", String(isOpen));
-      trigger.setAttribute("aria-controls", `detail-${proj.id}`);
+      const card = el("article", spanClass);
+      card.dataset.projectId = proj.id;
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-label", `查看项目详情：${proj.title}`);
 
-      const metaCol = el("div", "project-meta-col");
-      metaCol.appendChild(el("span", "", proj.period));
-      metaCol.appendChild(el("span", "project-category-text", proj.category));
+      card.appendChild(buildCardMedia(proj));
 
-      const mainCol = el("div", "project-main-col");
-      mainCol.appendChild(el("h3", "project-title", proj.title));
-      mainCol.appendChild(el("p", "project-summary", proj.summary));
-      mainCol.appendChild(el("p", "project-metrics", proj.metricsLine));
-      mainCol.appendChild(el("p", "project-stack", proj.stackLine));
+      const body = el("div", "card-body");
+      body.appendChild(el("p", "card-meta", `${proj.period} · ${proj.category}`));
+      body.appendChild(el("h3", "card-title", proj.title));
+      body.appendChild(el("p", "card-summary", proj.summary));
+      body.appendChild(el("p", "card-metrics", proj.metricsLine));
+      body.appendChild(el("p", "card-stack", proj.stackLine));
 
-      const actionCol = el("div", "project-action-col");
-      const toggleLabel = el("span", "", isOpen ? "收起" : "详情");
-      const chevron = el("span", "project-chevron");
-      chevron.setAttribute("aria-hidden", "true");
-      actionCol.appendChild(toggleLabel);
-      actionCol.appendChild(chevron);
-
-      trigger.appendChild(metaCol);
-      trigger.appendChild(mainCol);
-      trigger.appendChild(actionCol);
-
-      const detail = el("div", "project-detail");
-      detail.id = `detail-${proj.id}`;
-      detail.hidden = !isOpen;
-
-      const dossier = el("div", "dossier-grid");
-      const rows = el("div", "dossier-rows");
-
-      const sections = [
+      // Print-only full dossier for clean 2-page A4 PDF export
+      const printDossier = el("div", "print-dossier");
+      for (const [heading, text] of [
         ["解决的问题", proj.problem],
         ["实现与架构", proj.architecture],
         ["验证与结果", proj.verification]
-      ];
-      for (const [heading, text] of sections) {
+      ]) {
         const block = el("div", "dossier-block");
         block.appendChild(el("h4", "", heading));
         block.appendChild(el("p", "", text));
-        rows.appendChild(block);
+        printDossier.appendChild(block);
       }
-      dossier.appendChild(rows);
+      body.appendChild(printDossier);
 
-      if (Array.isArray(proj.images) && proj.images.length > 0) {
-        const mediaClass = proj.images.length === 1 ? "dossier-media is-single" : "dossier-media";
-        const media = el("div", mediaClass);
-        for (const imgInfo of proj.images) {
-          const fig = el("figure", "media-figure");
-          const img = document.createElement("img");
-          img.src = imgInfo.src;
-          img.alt = imgInfo.alt || proj.title;
-          img.loading = "lazy";
-          fig.appendChild(img);
-          if (imgInfo.caption) {
-            fig.appendChild(el("figcaption", "", imgInfo.caption));
-          }
-          media.appendChild(fig);
+      const foot = el("div", "card-foot");
+      foot.appendChild(el("span", "card-meta", proj.status));
+      const action = el("span", "card-action", "查看详情 →");
+      foot.appendChild(action);
+      body.appendChild(foot);
+
+      card.appendChild(body);
+
+      card.addEventListener("click", () => openProjectModal(proj.id));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openProjectModal(proj.id);
         }
-        dossier.appendChild(media);
-      }
-
-      const foot = el("div", "dossier-foot");
-      foot.appendChild(el("span", "dossier-status", `当前状态：${proj.status}`));
-      if (proj.demoUrl && isSafeHref(proj.demoUrl)) {
-        const demoLink = el("a", "demo-link", proj.demoLabel || "查看在线演示");
-        demoLink.href = proj.demoUrl;
-        demoLink.target = "_blank";
-        demoLink.rel = "noopener noreferrer";
-        foot.appendChild(demoLink);
-      }
-      dossier.appendChild(foot);
-      detail.appendChild(dossier);
-
-      trigger.addEventListener("click", () => {
-        const nowOpen = !state.openIds.has(proj.id);
-        if (nowOpen) {
-          state.openIds.add(proj.id);
-        } else {
-          state.openIds.delete(proj.id);
-        }
-        article.classList.toggle("is-open", nowOpen);
-        trigger.setAttribute("aria-expanded", String(nowOpen));
-        toggleLabel.textContent = nowOpen ? "收起" : "详情";
-        detail.hidden = !nowOpen;
-        syncExpandAllButton(visible);
       });
 
-      article.appendChild(trigger);
-      article.appendChild(detail);
-      list.appendChild(article);
+      grid.appendChild(card);
     }
-
-    syncExpandAllButton(visible);
   }
 
-  function renderInfoGrid(containerId, items) {
-    const grid = document.getElementById(containerId);
+  function renderModalStage(proj) {
+    const stage = document.getElementById("modal-stage");
+    const switcher = document.getElementById("modal-switcher");
+    const caption = document.getElementById("modal-caption");
+    stage.textContent = "";
+    stage.className = "modal-stage";
+    switcher.textContent = "";
+
+    if (proj.visualMode === "svg-funnel") {
+      stage.classList.add("is-schematic");
+      stage.appendChild(buildAuditFunnelSvg());
+      switcher.hidden = true;
+      caption.hidden = false;
+      caption.textContent = "本地 0-API 规则与 7 天缓存优先消化确定性判断，降低调用开销并保证个人字段不出本机。";
+      return;
+    }
+
+    const images = Array.isArray(proj.images) ? proj.images.filter((i) => isSafeAsset(i.src)) : [];
+    if (images.length === 0) {
+      switcher.hidden = true;
+      caption.hidden = true;
+      return;
+    }
+
+    const idx = Math.min(state.activeImageIndex, images.length - 1);
+    const current = images[idx];
+
+    if (proj.visualMode === "portrait-frame") {
+      stage.classList.add("is-portrait");
+    }
+    const img = document.createElement("img");
+    img.src = current.src;
+    img.alt = current.alt || proj.title;
+    stage.appendChild(img);
+
+    if (current.caption) {
+      caption.hidden = false;
+      caption.textContent = current.caption;
+    } else {
+      caption.hidden = true;
+    }
+
+    if (images.length > 1) {
+      switcher.hidden = false;
+      images.forEach((item, i) => {
+        const tab = el("button", "", item.label || `视角 ${i + 1}`);
+        tab.type = "button";
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-selected", String(i === idx));
+        tab.addEventListener("click", () => {
+          state.activeImageIndex = i;
+          renderModalStage(proj);
+        });
+        switcher.appendChild(tab);
+      });
+    } else {
+      switcher.hidden = true;
+    }
+  }
+
+  function populateModal(proj) {
+    document.getElementById("modal-meta").textContent = `${proj.period} · ${proj.category}`;
+    document.getElementById("modal-title").textContent = proj.title;
+    document.getElementById("modal-metrics").textContent = proj.metricsLine;
+    document.getElementById("modal-stack").textContent = proj.stackLine;
+    document.getElementById("modal-status").textContent = `当前状态：${proj.status}`;
+
+    const demoLink = document.getElementById("modal-demo");
+    if (proj.demoUrl && isSafeHref(proj.demoUrl)) {
+      demoLink.hidden = false;
+      demoLink.href = proj.demoUrl;
+      demoLink.textContent = `${proj.demoLabel || "查看在线演示"} →`;
+    } else {
+      demoLink.hidden = true;
+    }
+
+    const dossier = document.getElementById("modal-dossier");
+    dossier.textContent = "";
+    for (const [heading, text] of [
+      ["解决的问题", proj.problem],
+      ["实现与架构", proj.architecture],
+      ["验证与结果", proj.verification]
+    ]) {
+      const block = el("div", "dossier-block");
+      block.appendChild(el("h4", "", heading));
+      block.appendChild(el("p", "", text));
+      dossier.appendChild(block);
+    }
+
+    renderModalStage(proj);
+  }
+
+  function openProjectModal(projectId) {
+    if (!state.data) return;
+    const proj = state.data.projects.find((p) => p.id === projectId);
+    if (!proj) return;
+    state.activeProjectId = projectId;
+    state.activeImageIndex = 0;
+    populateModal(proj);
+
+    const dialog = document.getElementById("project-modal");
+    document.body.classList.add("modal-open");
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function stepModal(delta) {
+    if (!state.data || !state.activeProjectId) return;
+    const list = getVisibleProjects(state.data.projects);
+    const currIdx = list.findIndex((p) => p.id === state.activeProjectId);
+    if (currIdx === -1) return;
+    const nextIdx = (currIdx + delta + list.length) % list.length;
+    state.activeProjectId = list[nextIdx].id;
+    state.activeImageIndex = 0;
+    populateModal(list[nextIdx]);
+  }
+
+  function renderCapabilities(items) {
+    const grid = document.getElementById("capabilities-grid");
     grid.textContent = "";
     for (const item of items || []) {
-      const cell = el("div", "info-cell");
+      const plate = el("div", "cap-plate");
+      const head = el("div", "cap-head");
+      head.appendChild(buildCapabilityIcon(item.icon));
+      head.appendChild(el("h3", "", item.title));
+      plate.appendChild(head);
+      plate.appendChild(el("p", "", item.description));
+      grid.appendChild(plate);
+    }
+  }
+
+  function renderApproach(items) {
+    const panel = document.getElementById("approach-grid");
+    panel.textContent = "";
+    for (const item of items || []) {
+      const cell = el("div", "approach-cell");
       cell.appendChild(el("h3", "", item.title));
       cell.appendChild(el("p", "", item.description));
-      grid.appendChild(cell);
+      panel.appendChild(cell);
     }
   }
 
@@ -275,18 +531,21 @@
       printBtn.addEventListener("click", () => window.print());
     }
 
-    const expandAllBtn = document.getElementById("expand-all-btn");
-    if (expandAllBtn) {
-      expandAllBtn.addEventListener("click", () => {
-        if (!state.data) return;
-        const visible = getVisibleProjects(state.data.projects);
-        const allOpen = visible.every((p) => state.openIds.has(p.id));
-        if (allOpen) {
-          for (const p of visible) state.openIds.delete(p.id);
-        } else {
-          for (const p of visible) state.openIds.add(p.id);
-        }
-        renderProjects(state.data.projects);
+    const dialog = document.getElementById("project-modal");
+    if (dialog) {
+      dialog.addEventListener("close", () => {
+        document.body.classList.remove("modal-open");
+      });
+      dialog.addEventListener("click", (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+      document.getElementById("modal-close").addEventListener("click", () => dialog.close());
+      document.getElementById("modal-prev").addEventListener("click", () => stepModal(-1));
+      document.getElementById("modal-next").addEventListener("click", () => stepModal(1));
+      window.addEventListener("keydown", (e) => {
+        if (!dialog.open) return;
+        if (e.key === "ArrowLeft") stepModal(-1);
+        if (e.key === "ArrowRight") stepModal(1);
       });
     }
   }
@@ -302,8 +561,8 @@
       renderProfile(data);
       renderTabs(data.categories || [DEFAULT_CATEGORY]);
       renderProjects(data.projects || []);
-      renderInfoGrid("capabilities-grid", data.capabilities);
-      renderInfoGrid("approach-grid", data.approach);
+      renderCapabilities(data.capabilities);
+      renderApproach(data.approach);
 
       const footerCopy = document.getElementById("footer-copy");
       if (footerCopy && data.meta && data.meta.lastUpdated) {

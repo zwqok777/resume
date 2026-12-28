@@ -5,18 +5,20 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>周炜琦 · AI 应用开发与工作流工程简历</title>
   <meta name="description" content="周炜琦的在线简历：专注 AI 应用开发、浏览器插件、自动化工作流与 3D 交互产品落地，纯作品与实测指标导向。">
-  <meta name="theme-color" content="#F7F7F5">
+  <meta name="theme-color" content="#0B0C0E">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
 <body>
+  <div class="film-grain" aria-hidden="true"></div>
+
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a href="#top" class="brand-mark">周炜琦</a>
+      <a href="#top" class="brand-mark" aria-hidden="true" tabindex="-1">周炜琦</a>
       <nav class="header-nav" aria-label="简历导航">
         <a href="#projects">代表作品</a>
         <a href="#capabilities">核心能力</a>
@@ -30,7 +32,9 @@
     <section class="masthead" aria-labelledby="profile-name">
       <div class="masthead-main">
         <div class="masthead-id">
-          <img class="profile-avatar" id="profile-avatar" src="assets/avatar-id.jpg" alt="周炜琦证件照" width="96" height="128">
+          <div class="avatar-frame">
+            <img class="profile-avatar" id="profile-avatar" src="assets/avatar-id.jpg" alt="周炜琦证件照" width="108" height="144">
+          </div>
           <div class="masthead-titles">
             <h1 id="profile-name">周炜琦</h1>
             <p class="role-line" id="profile-role">AI 应用开发 · AI 工作流工程师</p>
@@ -44,7 +48,9 @@
         </div>
       </div>
 
-      <dl class="facts-list" id="profile-facts" aria-label="基本协作信息"></dl>
+      <aside class="ledger-card" aria-label="基本协作信息">
+        <dl class="facts-list" id="profile-facts"></dl>
+      </aside>
     </section>
 
     <section class="section" id="projects" aria-labelledby="projects-title">
@@ -52,14 +58,13 @@
         <h2 id="projects-title">代表作品</h2>
         <div class="section-tools">
           <div class="segmented" id="category-tabs" role="tablist" aria-label="项目分类筛选"></div>
-          <button type="button" class="text-toggle" id="expand-all-btn" aria-pressed="false">全部展开</button>
         </div>
       </div>
 
-      <div class="project-list" id="project-list"></div>
+      <div class="project-grid" id="project-grid"></div>
       <p class="load-error" id="load-error" hidden>简历数据加载失败，请刷新页面重试。</p>
       <noscript>
-        <p class="load-error">请开启浏览器 JavaScript 以查看完整项目列表与筛选交互。</p>
+        <p class="load-error">请开启浏览器 JavaScript 以查看完整作品画廊与详情弹窗。</p>
       </noscript>
     </section>
 
@@ -67,26 +72,69 @@
       <div class="section-head">
         <h2 id="capabilities-title">核心能力</h2>
       </div>
-      <div class="grid-two" id="capabilities-grid"></div>
+      <div class="capabilities-grid" id="capabilities-grid"></div>
     </section>
 
     <section class="section" id="approach" aria-labelledby="approach-title">
       <div class="section-head">
         <h2 id="approach-title">工作方式</h2>
       </div>
-      <div class="grid-two" id="approach-grid"></div>
+      <div class="approach-panel" id="approach-grid"></div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p class="footer-copy" id="footer-copy">周炜琦 · AI 应用开发与工作流工程 · 数据随本地项目自动脱敏更新</p>
+      <div class="footer-brand">
+        <p class="footer-lead">习惯先用文字把需求与验收说清，直接拿成品和实测数据交付。</p>
+        <p class="footer-copy" id="footer-copy">周炜琦 · AI 应用开发与工作流工程 · 最近更新 2026-12-28</p>
+      </div>
       <div class="footer-links">
-        <a href="https://zwqok777.github.io/wye/#home" target="_blank" rel="noopener noreferrer">WYE 互动作品集</a>
+        <a href="https://zwqok777.github.io/wye/#home" target="_blank" rel="noopener noreferrer">WYE 互动展厅</a>
         <a href="https://github.com/zwqok777" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:1274989969@qq.com">1274989969@qq.com</a>
       </div>
     </div>
   </footer>
+
+  <dialog class="case-modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <header class="modal-head">
+        <div class="modal-head-copy">
+          <p class="modal-meta" id="modal-meta"></p>
+          <h2 id="modal-title"></h2>
+        </div>
+        <div class="modal-nav">
+          <button type="button" class="icon-btn" id="modal-prev" aria-label="上一个项目">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="modal-next" aria-label="下一个项目">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="modal-close" aria-label="关闭详情">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="modal-body">
+        <div class="modal-stage" id="modal-stage"></div>
+        <div class="modal-switcher" id="modal-switcher" role="tablist" aria-label="切换项目视图" hidden></div>
+        <p class="modal-caption" id="modal-caption" hidden></p>
+
+        <div class="modal-metrics-bar">
+          <p class="modal-metrics" id="modal-metrics"></p>
+          <p class="modal-stack" id="modal-stack"></p>
+        </div>
+
+        <div class="modal-dossier" id="modal-dossier"></div>
+      </div>
+
+      <footer class="modal-foot">
+        <span class="modal-status" id="modal-status"></span>
+        <a class="demo-link" id="modal-demo" target="_blank" rel="noopener noreferrer" hidden></a>
+      </footer>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -2,7 +2,7 @@
   "meta": {
     "lastUpdated": "2026-12-28",
     "timezone": "Asia/Shanghai",
-    "version": "1.0.2",
+    "version": "2.0.0",
     "portfolioUrl": "https://zwqok777.github.io/wye/",
     "githubUrl": "https://github.com/zwqok777",
     "siteUrl": "https://zwqok777.github.io/resume/"
@@ -27,7 +27,7 @@
         "value": "支持远程 · 文字优先高效沟通"
       },
       {
-        "label": "互动作品集",
+        "label": "互动展厅",
         "value": "zwqok777.github.io/wye",
         "href": "https://zwqok777.github.io/wye/#home"
       },
@@ -49,11 +49,13 @@
     {
       "id": "ai-audit-suite",
       "sourceKey": "audit-extensions",
+      "bentoSpan": "wide",
+      "visualMode": "svg-funnel",
       "title": "AI 职位审核与抽样质检双插件",
       "category": "AI 自动化与插件",
       "period": "2026.11 - 2026.12",
       "status": "持续迭代 · 已上线内部浏览器实操",
-      "summary": "面向高频招聘信息审核场景，独立拆分为自动审核与只读抽样质检两款浏览器扩展，完成规则引擎、脱敏与双端回归矩阵闭环。",
+      "summary": "独立拆分为自动审核与只读抽样质检两款浏览器扩展，完成规则引擎、本机脱敏与双端回归矩阵闭环。",
       "stackLine": "Chrome/Edge MV3 · DeepSeek API · 本地规则引擎 · Playwright",
       "metricsLine": "审核 v1.1.2 · 质检 v1.0.87 · 341 项测试 · 3,888 组双端对照 0 异常",
       "problem": "人工审核需要同时核对薪资一致性、地址规范、特种作业与异地外派等 54 条细则，规则频繁变动且单靠大模型调用既耗时又容易误判。",
@@ -64,55 +66,17 @@
       "images": []
     },
     {
-      "id": "anyweb-translator",
-      "sourceKey": "anyweb-translator",
-      "title": "全网通译 · 纯浏览器实时字幕与双语扩展",
-      "category": "AI 自动化与插件",
-      "period": "2026.12",
-      "status": "v1.1.0 · 已打包可用",
-      "summary": "零后台依赖的纯 Chrome 扩展，在任意普通网页提供视频/直播实时字幕、整页沉浸式双语翻译与划词即译。",
-      "stackLine": "Chrome MV3 · TabCapture · Offscreen 纯 JS WAV 编码 · 语音听写与翻译 API",
-      "metricsLine": "v1.1.0 · 零后台依赖 · 亚秒级语音转写",
-      "problem": "早期方案依赖本地 Python 服务与命令行窗口，普通用户启动繁琐、易触发系统误报，跨网页复用体验割裂。",
-      "architecture": "推倒重构为纯浏览器 MV3 架构，利用 Offscreen 文档在标签页内直接采集音频并完成纯 JS WAV 编码，直连语音听写与带上下文的翻译模型；同时内置视口优先整页双语对照、滚动评论自动翻译与全屏可拖动字幕层。",
-      "verification": "内置零依赖自检与接口测试脚本，校验纯 JS 音频编码、静音跳过与双语切换快捷键，装入浏览器即可随开随用。",
-      "demoUrl": "https://zwqok777.github.io/wye/subtitles.html",
-      "demoLabel": "体验字幕交互实验",
-      "images": []
-    },
-    {
-      "id": "suitcase-3d-minigame",
-      "sourceKey": "suitcase-game",
-      "title": "《只差一件》3D 微信小游戏",
-      "category": "3D 与交互产品",
-      "period": "2026.12",
-      "status": "原生工程与离线试玩已跑通",
-      "summary": "个人开发者立项的竖屏 3D 旅行箱收纳小游戏，采用连续坐标叠放物理算法并配套同源浏览器离线试玩版。",
-      "stackLine": "Three.js r160 · 微信小游戏原生引擎 · 连续坐标物理叠放算法",
-      "metricsLine": "12 套高难关卡 · 26 项自动化测试 · 60 秒独立盲测迭代",
-      "problem": "要在移动端低版本 WebGL 1 环境里做出不依赖网格占位的自由收纳手感，同时保证合盖判定准确、无穿模与无死局。",
-      "architecture": "自行设计切角立体包围体与投影支撑面积算法（支撑比至少 53.5%），实现连续拖动、旋转对齐、翻面叠放、俯斜视角切换与红框超高告警；同一套核心代码同时导出原生微信小游戏工程与离线试玩 HTML。",
-      "verification": "完成 26 项规则与模型自动化测试，通过触控脚本连过全部 12 套高难布局；另引入空白存档 60 秒独立新手盲测，实测修复首屏黑屏与超高后误提示合盖问题。",
-      "demoUrl": "",
-      "demoLabel": "",
-      "images": [
-        {
-          "src": "assets/proj-suitcase.jpg",
-          "alt": "《只差一件》3D 旅行箱收纳小游戏首关画面",
-          "caption": "首关实机画面：连续坐标叠放与简洁引导"
-        }
-      ]
-    },
-    {
       "id": "blender-mcp-3d",
       "sourceKey": "blender-modeling",
+      "bentoSpan": "tall",
+      "visualMode": "photo",
       "title": "Blender + MCP 代码化三维建模与实渲",
       "category": "3D 与交互产品",
       "period": "2026.12",
       "status": "三组工程已交付",
-      "summary": "通过本地 MCP 协议用代码驱动 Blender 5.2，完成战损机甲、概念 F1 赛车与三维城市街区三组可编辑工程与实渲输出。",
+      "summary": "用代码驱动 Blender 5.2，交付战损机甲、概念 F1 赛车与三维城市街区三组可编辑工程与棚拍输出。",
       "stackLine": "Blender 5.2 · Blender Lab MCP · Python · GLB/棚拍管线",
-      "metricsLine": "52.5 万面全身精修 · 482 帧雪地压痕动画 · 3 号 F1 赛车 6 视角实渲",
+      "metricsLine": "52.5 万面精修 · 482 帧落雪动画 · F1 六视角实渲",
       "problem": "跳过繁琐的手工拉点操作，探索用可复现、可版本化的程序化指令生成经得起特写审看的三维资产与镜头动画。",
       "architecture": "接入 Blender Lab MCP 从零物体空场景构建《沉潮》34 号机甲（精修断臂线缆、胸口涡轮与按帧同步的落雪压痕形态键）；按参考照片改制 3 号红牛 F1 概念赛车与矢量涂装并内嵌贴图；另完成《云下街区》三机位 20 秒城市折叠短片。",
       "verification": "编写几何与模型回读校验脚本，逐帧抽检踏雪接触压痕与关节穿模，输出可直接编辑的 Blender 工程、跨软件 GLB 文件与多角度棚拍渲染。",
@@ -121,102 +85,193 @@
       "images": [
         {
           "src": "assets/proj-mecha.jpg",
+          "label": "34 号机甲",
           "alt": "《沉潮》34 号战损机甲暴雪单膝跪地 Blender 实渲画面",
           "caption": "《沉潮》34 号机甲：空场景代码构建与落雪压痕实渲"
         },
         {
           "src": "assets/proj-rb03.jpg",
+          "label": "3 号 F1 赛车",
           "alt": "3 号红牛 F1 概念赛车前侧棚拍渲染",
           "caption": "3 号红牛 F1 概念赛车：矢量涂装与六视角棚拍验证"
+        },
+        {
+          "src": "assets/proj-city.jpg",
+          "label": "云下街区",
+          "alt": "《云下街区》三维城市折叠俯拍镜头",
+          "caption": "《云下街区》：三机位同步城市折叠三维动画"
+        }
+      ]
+    },
+    {
+      "id": "suitcase-3d-minigame",
+      "sourceKey": "suitcase-game",
+      "bentoSpan": "tall",
+      "visualMode": "portrait-frame",
+      "title": "《只差一件》3D 微信小游戏",
+      "category": "3D 与交互产品",
+      "period": "2026.12",
+      "status": "原生工程与离线试玩已跑通",
+      "summary": "竖屏 3D 旅行箱收纳小游戏，自研连续坐标叠放物理算法并配套同源浏览器离线试玩版。",
+      "stackLine": "Three.js r160 · 微信小游戏原生引擎 · 连续坐标叠放算法",
+      "metricsLine": "12 套高难关卡 · 26 项自动化测试 · 60 秒盲测迭代",
+      "problem": "要在移动端低版本 WebGL 1 环境里做出不依赖网格占位的自由收纳手感，同时保证合盖判定准确、无穿模与无死局。",
+      "architecture": "自行设计切角立体包围体与投影支撑面积算法（支撑比至少 53.5%），实现连续拖动、旋转对齐、翻面叠放、俯斜视角切换与红框超高告警；同一套核心代码同时导出原生微信小游戏工程与离线试玩 HTML。",
+      "verification": "完成 26 项规则与模型自动化测试，通过触控脚本连过全部 12 套高难布局；另引入空白存档 60 秒独立新手盲测，实测修复首屏黑屏与超高后误提示合盖问题。",
+      "demoUrl": "",
+      "demoLabel": "",
+      "images": [
+        {
+          "src": "assets/proj-suitcase.jpg",
+          "label": "首关画面",
+          "alt": "《只差一件》3D 旅行箱收纳小游戏首关画面",
+          "caption": "首关实机画面：连续坐标叠放与简洁操作引导"
         }
       ]
     },
     {
       "id": "wye-interactive-portfolio",
       "sourceKey": "wye-portfolio",
+      "bentoSpan": "wide",
+      "visualMode": "photo",
       "title": "WYE 3D 海岸作品集与《易灸》双端原型",
       "category": "3D 与交互产品",
       "period": "2026.12",
       "status": "已上线公网 · 持续增量收录",
-      "summary": "独立打造的 4.35 公里海岸环路 3D 交互作品集与双端状态同步的《易灸》交互原型，配套受控私有分片发布流水线。",
+      "summary": "4.35 公里海岸环路 3D 交互作品集与双端状态同步的《易灸》交互原型，配套受控分片发布流水线。",
       "stackLine": "Three.js r170 · WebGL 2 · Playwright 回归测试 · GitHub Actions",
-      "metricsLine": "首屏可交互 14.7s 降至 0.43s · SHA-256 私有分片发布流水线",
+      "metricsLine": "首屏可交互 14.7s 降至 0.43s · SHA-256 私有分片发布",
       "problem": "既要在浏览器中流畅承载完整 3D 驾驶、双端原型与多部影片，又要解决国内访问冷启动慢以及源码与原始素材防误泄问题。",
       "architecture": "首屏采用轻量公路先接管驾驶交互，后台低优先级异步加载 Three.js 引擎并在就绪后无缝保留车速与位置；双端原型共享状态与模拟预约流程；发布端构建脱敏静态包并经私有 Release 哈希分片交由 GitHub Actions 部署。",
       "verification": "同机公网冷启动测试将点击到可加速耗时从 14.766s 降至 0.434s；自动化回归脚本覆盖桌面键鼠、模拟触屏双指操作、视频范围请求与敏感路径 404 检查。",
       "demoUrl": "https://zwqok777.github.io/wye/#home",
       "demoLabel": "打开线上作品集",
-      "images": []
+      "images": [
+        {
+          "src": "assets/proj-city.jpg",
+          "label": "三维展陈",
+          "alt": "WYE 互动作品集中的三维城市街区镜头",
+          "caption": "互动作品集三维场景与多机位切换展示"
+        }
+      ]
     },
     {
-      "id": "personal-ai-infra",
-      "sourceKey": "ai-infra-tools",
-      "title": "跨端 AI 长期记忆、自进化与自动化工具链",
-      "category": "工具链与系统",
-      "period": "2026.08 - 2026.12",
-      "status": "长期运行 · 多工具协同",
-      "summary": "围绕个人 AI 协作效率搭建的一组实用工具：三端共享长期记忆库、额度重置监测器、多平台链接下载小程序与本机活动审计服务。",
-      "stackLine": "Node.js · Python · FastAPI · SQLite · Windows Sysmon / Cron",
-      "metricsLine": "三端共享记忆 · 334 项下载器测试 · 21 项额度监测测试",
-      "problem": "多个 AI 工具切换时容易丢失历史上下文与验收底线；日常排查与跨平台素材收集依赖重复手动操作，缺乏可审计的自动化闭环。",
-      "architecture": "搭建按需读取的跨项目事实库与每日 00:00 幂等增量复盘系统，配套三端共享记录；实现基于官方 App Server 协议的额度重置邮件提醒器；开发原生微信小程序配本机 FastAPI 链接解析下载服务（抖音/小红书/X/Instagram）；落地基于 NTFS SACL 与 Sysmon 的 Windows 活动审计及 DPAPI 加密日报服务。",
-      "verification": "下载器通过 Python 226 项与 JS 108 项测试；额度监测器通过 21 项单元测试；本机审计通过多盘符文件事件、前台采样与邮件重试校验。",
-      "demoUrl": "",
-      "demoLabel": "",
-      "images": []
+      "id": "anyweb-translator",
+      "sourceKey": "anyweb-translator",
+      "bentoSpan": "normal",
+      "visualMode": "photo",
+      "title": "全网通译 · 纯浏览器实时字幕扩展",
+      "category": "AI 自动化与插件",
+      "period": "2026.12",
+      "status": "v1.1.0 · 已打包可用",
+      "summary": "零后台依赖的纯 Chrome 扩展，提供视频直播实时字幕、整页沉浸式双语对照与划词即译。",
+      "stackLine": "Chrome MV3 · TabCapture · Offscreen WAV",
+      "metricsLine": "v1.1.0 · 零本地服务 · 亚秒级语音转写",
+      "problem": "早期方案依赖本地 Python 服务与命令行窗口，普通用户启动繁琐、易触发系统误报，跨网页复用体验割裂。",
+      "architecture": "推倒重构为纯浏览器 MV3 架构，利用 Offscreen 文档在标签页内直接采集音频并完成纯 JS WAV 编码，直连语音听写与带上下文的翻译模型；同时内置视口优先整页双语对照、滚动评论自动翻译与全屏可拖动字幕层。",
+      "verification": "内置零依赖自检与接口测试脚本，校验纯 JS 音频编码、静音跳过与双语切换快捷键，装入浏览器即可随开随用。",
+      "demoUrl": "https://zwqok777.github.io/wye/subtitles.html",
+      "demoLabel": "体验字幕交互实验",
+      "images": [
+        {
+          "src": "assets/proj-translator.jpg",
+          "label": "声波光效",
+          "alt": "全网通译插件概念视觉：光学玻璃折射蓝色声波与双语平行光束",
+          "caption": "浏览器内原生采音编码与双语对照架构"
+        }
+      ]
     },
     {
       "id": "code-driven-visuals",
       "sourceKey": "code-visuals",
+      "bentoSpan": "normal",
+      "visualMode": "photo",
       "title": "代码驱动像素光影 MV 与参数化动效",
       "category": "3D 与交互产品",
       "period": "2026.11 - 2026.12",
       "status": "多部全长成片已交付",
-      "summary": "用纯 Python 逐帧绘制现代光影像素动画，并结合 ModernGL 参数曲面着色器与自合成音频制作 60fps 动效短片。",
+      "summary": "纯 Python 逐帧绘制现代光影像素动画，并结合 ModernGL 着色器与自合成音频制作 60fps 动效短片。",
       "stackLine": "Python · Pillow · NumPy · ModernGL · FFmpeg",
-      "metricsLine": "4 分 53 秒像素全片 · 0.5 秒动作条逐帧 QA · 60fps 参数化渲染",
+      "metricsLine": "4 分 53 秒全片 · 0.5s 动作条 QA · 60fps 渲染",
       "problem": "拒绝静态图片缩放视差或粗制滥造的几何色块拼贴，要求在没有手绘团队的前提下用代码稳定产出动作连贯、光影统一的高帧率影像。",
       "architecture": "建立 320×180 现代光影像素渲染管线，逐镜编写角色运动、景深与光照代码并输出全长 1080p 成片；动效短片采用 ModernGL 参数曲面与 SciPy/NumPy 立体声原声合成，全程可重复渲染。",
       "verification": "制定连续 0.5 秒动作条抽帧审查与响度核验流程，对僵帧、穿帮或错拍画面直接打回重做，确保成片经得起停帧细看。",
       "demoUrl": "https://zwqok777.github.io/wye/#pixels",
       "demoLabel": "进入像素放映室",
-      "images": []
+      "images": [
+        {
+          "src": "assets/proj-pixel.jpg",
+          "label": "像素剧照",
+          "alt": "纯 Python 逐帧渲染的像素光影 MV 破晓山脊画面",
+          "caption": "纯 Python 逐帧光影像素管线：角色动态与黎明丁达尔光"
+        }
+      ]
+    },
+    {
+      "id": "personal-ai-infra",
+      "sourceKey": "ai-infra-tools",
+      "bentoSpan": "normal",
+      "visualMode": "photo",
+      "title": "跨端 AI 长期记忆与自动化工具链",
+      "category": "工具链与系统",
+      "period": "2026.08 - 2026.12",
+      "status": "长期运行 · 多工具协同",
+      "summary": "三端共享长期记忆库、额度重置监测器、多平台链接下载小程序与本机活动审计服务。",
+      "stackLine": "Node.js · Python · FastAPI · SQLite · Sysmon",
+      "metricsLine": "三端共享记忆 · 334 项下载测试 · 21 项监测测试",
+      "problem": "多个 AI 工具切换时容易丢失历史上下文与验收底线；日常排查与跨平台素材收集依赖重复手动操作，缺乏可审计的自动化闭环。",
+      "architecture": "搭建按需读取的跨项目事实库与每日 00:00 幂等增量复盘系统，配套三端共享记录；实现基于官方 App Server 协议的额度重置邮件提醒器；开发原生微信小程序配本机 FastAPI 链接解析下载服务（抖音/小红书/X/Instagram）；落地基于 NTFS SACL 与 Sysmon 的 Windows 活动审计及 DPAPI 加密日报服务。",
+      "verification": "下载器通过 Python 226 项与 JS 108 项测试；额度监测器通过 21 项单元测试；本机审计通过多盘符文件事件、前台采样与邮件重试校验。",
+      "demoUrl": "",
+      "demoLabel": "",
+      "images": [
+        {
+          "src": "assets/proj-memory.jpg",
+          "label": "记忆架构",
+          "alt": "跨端 AI 长期记忆与自动化系统概念视觉：金属档案抽屉阵列",
+          "caption": "跨会话按需读取的长期事实库与幂等复盘体系"
+        }
+      ]
     }
   ],
   "capabilities": [
     {
+      "icon": "layers",
       "title": "AI 业务落地与规则工程",
       "description": "将模糊的业务规范拆解为「本地确定性规则 + 缓存去重 + 大模型推理 + 人工复核」的分层架构，兼顾准确率、响应速度与 Token 成本。"
     },
     {
+      "icon": "workflow",
       "title": "多 Agent 编排与自动化",
       "description": "设计跨会话长期记忆、定时巡检、幂等脚本与自动发布流水线，把一次性的对话操作固化成可无人值守、可回滚的日常系统。"
     },
     {
+      "icon": "cube",
       "title": "独立原型与跨端开发",
       "description": "借助 AI 协同独立完成 Chrome/Edge MV3 扩展、微信小游戏、FastAPI 本地服务、WebGL 3D 交互站与 Blender/MCP 三维资产交付。"
     },
     {
+      "icon": "shield",
       "title": "实证验收与风控边界",
       "description": "坚持先写测试与对照矩阵再上线，用真实耗时、回归样例和独立盲测说话；敏感信息坚持本机脱敏不出网，不越安全与隐私红线。"
     }
   ],
   "approach": [
     {
-      "title": "先用文字对齐目标与验收标准",
-      "description": "需求启动前先明确交付边界、硬约束和验证方式，减少反复返工，适合远程与异步高效协作。"
+      "title": "文字对齐目标与边界",
+      "description": "启动前先把硬约束、交付形态和验收标准写清楚，减少反复返工，适合远程与异步高效协作。"
     },
     {
-      "title": "能用代码卡死的规则不靠文档",
-      "description": "把踩过的坑与业务口径沉淀成自动化测试、隐私门禁和校验脚本，每次迭代都能自动防复发。"
+      "title": "用代码卡死复发问题",
+      "description": "把踩过的坑与业务口径沉淀为自动测试、隐私门禁和校验脚本，不靠堆砌长文档防错。"
     },
     {
       "title": "控费优先与本机脱敏",
-      "description": "优先用本地规则和缓存消化确定性判断，严格控制模型调用成本；个人敏感字段默认不出本机。"
+      "description": "确定性判断交由本地规则与缓存消化，严控模型调用成本；个人敏感字段默认不出本机。"
     },
     {
-      "title": "只交付实测验证过的成品",
-      "description": "不靠口头描述或概念截图交代进度，交付物均附可运行的演示、测试结果或线上可访问链接。"
+      "title": "只交付实测成品",
+      "description": "不拿概念截图或口头汇报交代进度，每项交付都附可运行演示、测试结果或公网链接。"
     }
   ]
 }
